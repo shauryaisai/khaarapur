@@ -61,11 +61,17 @@ label{display:flex;gap:10px;align-items:center}input[type=range]{width:180px;hei
 #tc button{pointer-events:auto;touch-action:none;padding:0 4px;min-height:0;font-size:14px;color:var(--milk);background:#073f4ac0;border:2px solid #fff6dfa0;border-radius:50%;width:var(--b);height:var(--b)}
 #tc button.on{background:var(--gold);color:#2b1700}
 #tc button.hot{background:var(--pink);color:#2a000c;border-color:#fff}
+#tc svg,#leg svg{display:block;width:58%;height:58%;margin:auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#steer{position:absolute;left:14px;bottom:14px;display:flex;gap:12px}
+#tc #steer button{width:calc(var(--b) + 12px);height:calc(var(--b) + 12px)}
+#tc #top svg{width:26px;height:26px}
+#leg{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px 14px;max-width:640px;font-size:15px}
+#leg span{display:flex;align-items:center;gap:9px}#leg svg{flex:none;width:26px;height:26px;margin:0;color:var(--gold)}
 #keys{position:absolute;right:14px;bottom:14px;display:grid;grid-template-columns:repeat(3,var(--b));gap:9px;align-items:end;justify-items:end}
 #keys [data-k=KeyW],#keys [data-k=Fire]{grid-area:3/3}
 #keys [data-k=KeyS],#keys [data-k=ShiftLeft]{grid-area:3/2}
 #keys [data-k=Space]{grid-area:2/3}#keys [data-k=KeyE]{grid-area:2/2}
-#keys [data-k=KeyH]{grid-area:1/3}#keys [data-k=KeyR]{grid-area:1/2}#keys [data-k=KeyT]{grid-area:2/1}
+#keys [data-k=KeyH]{grid-area:1/3}#keys [data-k=KeyR]{grid-area:1/2}#keys [data-k=KeyT]{grid-area:1/1}
 #keys [data-k=KeyQ]{grid-area:1/3}
 #top{position:absolute;left:14px;top:132px;display:flex;gap:8px}
 #tc #top button{width:auto;height:44px;min-width:58px;padding:0 10px;border-radius:8px}
@@ -92,15 +98,16 @@ label{display:flex;gap:10px;align-items:center}input[type=range]{width:180px;hei
  <div id="place"></div><div id="spd"></div><div id="x" hidden></div><div id="fps" hidden></div>
  <div id="big"></div><div id="tip" hidden></div><div id="sub"></div>
  <div id="tc"><div id="stick"><i></i></div>
-  <div id="top"><button data-k="KeyP">Pause</button><button data-k="KeyM">Map</button></div>
-  <div id="keys"><button data-k="KeyW" data-on="car">Gas</button><button data-k="KeyS" data-on="car">Brake</button><button data-k="Space">Jump</button><button data-k="KeyE">Exit</button><button data-k="KeyH" data-on="car">Horn</button><button data-k="KeyR" data-on="car">Radio</button><button data-k="KeyT">Job</button><button data-k="Fire" data-on="foot">Punch</button><button data-k="ShiftLeft" data-on="foot">Run</button><button data-k="KeyQ">Swap</button></div></div>
+  <div id="top"><button data-k="KeyP" data-i="Pause"></button><button data-k="KeyM" data-i="Map"></button></div>
+  <div id="steer"><button data-k="KeyA" data-on="car" data-i="Left"></button><button data-k="KeyD" data-on="car" data-i="Right"></button></div>
+  <div id="keys"><button data-k="KeyW" data-on="car" data-i="Gas"></button><button data-k="KeyS" data-on="car" data-i="Brake"></button><button data-k="Space" data-i="Jump"></button><button data-k="KeyE" data-i="Exit"></button><button data-k="KeyH" data-on="car" data-i="Horn"></button><button data-k="KeyR" data-on="car" data-i="Radio"></button><button data-k="KeyT" data-i="Job"></button><button data-k="Fire" data-on="foot" data-i="Punch"></button><button data-k="ShiftLeft" data-on="foot" data-i="Run"></button><button data-k="KeyQ" data-i="Swap"></button></div></div>
 </div>
 <canvas id="map" width="720" height="720" hidden></canvas>
 <section class="scr" id="title">
  <h1>Khaara&shy;pur</h1>
  <p>Salt, smoke and shady business. Raghu is a small-time courier, and the biggest secret in this port city is about to land in his hands.</p>
  <div class="row"><button id="cont" hidden>Continue</button><button id="new">New game</button></div>
- <dl class="tch"><dt>Left stick</dt><dd>Walk and steer, push it fully to run</dd><dt>Right side</dt><dd>Drag to look around</dd><dt>Buttons</dt><dd>Gas, brake, punch, jump, get in and more</dd></dl><button class="alt fs" hidden>Full screen</button>
+ <dl class="tch"><dt>On foot</dt><dd>Left stick to walk, push it fully to run</dd><dt>Driving</dt><dd>Left and right arrows to steer, pedals on the right</dd><dt>Right side</dt><dd>Drag to look around</dd><dt>Buttons</dt><dd>Open Pause to see what each symbol means</dd></dl><button class="alt fs" hidden>Full screen</button>
  <dl class="kb"><dt>W A S D</dt><dd>Walk and drive</dd><dt>Mouse</dt><dd>Look around, left click to fight or shoot</dd><dt>E</dt><dd>Get in or out of a vehicle, drink chai</dd><dt>Shift, Space</dt><dd>Run, jump, handbrake while driving</dd><dt>M, P</dt><dd>Map, pause and more controls</dd></dl>
 </section>
 <section class="scr" id="pause" hidden>
@@ -110,6 +117,7 @@ label{display:flex;gap:10px;align-items:center}input[type=range]{width:180px;hei
  <label for="vol">Volume <input id="vol" type="range" min="0" max="1" step=".05"></label>
  <label for="sens">Look speed <input id="sens" type="range" min=".3" max="2.5" step=".1"></label>
  <button class="alt fs" hidden>Full screen</button>
+ <div class="tch" id="leg"></div>
  <dl class="kb"><dt>Q</dt><dd>Switch between fists and slingshot</dd><dt>H</dt><dd>Horn</dd><dt>R</dt><dd>Change radio station</dd><dt>T</dt><dd>Start passenger jobs in an auto or taxi</dd><dt>V</dt><dd>Camera near or far</dd><dt>Arrow keys</dt><dd>Turn the camera</dd><dt>F</dt><dd>Show FPS</dd></dl>
  <p id="stats"></p><p>3D people, cars and trees: Quaternius (CC0). Street props and character motion: KayKit by Kay Lousberg (CC0). Surface photos: Poly Haven (CC0). Hindi speech: Piper voices Pratham and Priyamvada, AI4Bharat data (CC BY-NC-SA 4.0).</p>
 </section>
@@ -452,7 +460,7 @@ const G={mode:'title',T:0,cars:[],peds:[],props:[],shots:[],parts:[],marks:[],he
 const P={x:S.x,y:0,z:S.z,h:0,vx:0,vz:0,vy:0,hp:100,car:null,ph:0,sp:0,punch:0,hurt:0,ko:0,kind:'player',shirt:0xff4f7b,pants:0x2b3f63,skin:0xa9714b,hair:0x1c1412,at:-9,pl:1};
 const keys={};
 let touch=matchMedia('(pointer:coarse)').matches,TX=0,TY=0;if(touch&&!hasSave&&S.gv==1)S.q=1;
-const kt=s=>touch?s.replace(/^E: /,'').replace('E dabao','Exit dabao').replace('T dabao','Job dabao').replace('Q se','Swap button se'):s;
+const kt=s=>touch?s.replace(/^E: /,'').replace('E dabao','Darwaze wala button dabao').replace('T dabao','₹ button dabao').replace('Q se','Gulel wale button se'):s;
 const money=n=>{S.money=max(0,S.money+n);if(n>0){toast('+₹'+n);snd.coin()}};
 const say=l=>{for(const s of l)G.subs.push(s)};let subT=0;
 const big=(a,b='',t=3.5)=>{$('big').textContent=a;if(b){const s=document.createElement('small');s.textContent=b;$('big').append(s)}G.bigT=t};
@@ -583,7 +591,7 @@ const use=()=>{if(G.mode!='play'||P.ko||G.ride)return;if(P.car){if(hypot(P.car.v
  if(b)enterCar(b)};
 const attack=()=>{if(G.mode!='play'||P.car||P.punch>0||P.ko||G.ride)return;const C=G.cam;if(G.wpn&&(S.m>3||G.m?.k==3)){P.punch=.42;act(P,'throw');P.h=C.yaw;const o=[P.x+sin(C.yaw)*.5,P.y+1.45,P.z+cos(C.yaw)*.5];let d=[sin(C.yaw)*cos(C.p),sin(C.p)+.06,cos(C.yaw)*cos(C.p)],bb=.965;const L=[...G.peds.filter(p=>!p.ko&&p.kind!='civ'&&p.kind!='dog').map(p=>[p.x,p.y+1.1,p.z]),...(G.m?.bal||[]).filter(b=>!b.x0).map(b=>[b.x,b.y,b.z])];for(const t of L){const v=[t[0]-o[0],t[1]-o[1],t[2]-o[2]],l=hypot(...v);if(l>45)continue;const k=(v[0]*sin(C.yaw)+v[2]*cos(C.yaw))/l;if(k>bb){bb=k;d=[v[0]/l,v[1]/l+l*.0022,v[2]/l]}}G.shots.push({x:o[0],y:o[1],z:o[2],vx:d[0]*46,vy:d[1]*46,vz:d[2]*46,t:1.6});snd.note(420,.12,.15,'triangle',0,0,150);return}
  P.punch=.38;const mv=['punchA','punchB','kick'][P.cb=((P.cb??-1)+1)%3];act(P,mv);let b=null,bd=2.1;for(const p of G.peds){const d=dist(p,P);if(!p.ko&&d<bd&&p.kind!='dog'){bd=d;b=p}}snd.noise(.08,.08,900);if(b){P.h=atan2(b.x-P.x,b.z-P.z);hitPed(b,mv=='kick'?28:18,sin(P.h)*4,cos(P.h)*4)}};
-const playerStep=dt=>{const C=G.cam;P.punch=max(0,P.punch-dt);P.hurt=max(0,P.hurt-dt);const rd=G.ride,busy=rd&&(rd.dir>0?rd.t<rd.wk+.6:rd.t<.5);if(rd&&(rd.t+=dt)>rd.end)G.ride=null;const f=busy?0:clamp((keys.KeyW?1:0)-(keys.KeyS?1:0)+(P.car?0:TY),-1,1),r=busy?0:clamp((keys.KeyD?1:0)-(keys.KeyA?1:0)+TX,-1,1);if(keys.Fire)attack();
+const playerStep=dt=>{const C=G.cam;P.punch=max(0,P.punch-dt);P.hurt=max(0,P.hurt-dt);const rd=G.ride,busy=rd&&(rd.dir>0?rd.t<rd.wk+.6:rd.t<.5);if(rd&&(rd.t+=dt)>rd.end)G.ride=null;const f=busy?0:clamp((keys.KeyW?1:0)-(keys.KeyS?1:0)+(P.car?0:TY),-1,1),r=busy?0:clamp((keys.KeyD?1:0)-(keys.KeyA?1:0)+(P.car?0:TX),-1,1);if(keys.Fire)attack();
  if(P.car){const c=P.car;c.thr=f;c.st=lerp(c.st,-r,.18);c.hb=keys.Space?1:0;P.x=c.x;P.y=c.y;P.z=c.z;P.h=c.h;if(c.hp>0&&c.hp<CT[c.k].hp*.35&&Math.random()<.2)smoke(c.x+sin(c.h)*CT[c.k].l*.7,c.y+1,c.z+cos(c.h)*CT[c.k].l*.7,0x555555,1,.5);return}
  let sp=0;if(f||r){const a=C.yaw+atan2(-r,f);P.h+=wrapA(a-P.h)*min(1,dt*13);sp=keys.ShiftLeft||keys.ShiftRight||hypot(TX,TY)>.93?7.2:3.9}if(P.y<-.8)sp*=.5;P.sp=lerp(P.sp,sp,.2);const ox=P.x,oz=P.z;P.x+=sin(P.h)*P.sp*dt;P.z+=cos(P.h)*P.sp*dt;push(P,.38,P.y);
  const lim=EDGE+27;P.x=clamp(P.x,-lim,lim);P.z=clamp(P.z,-lim,lim);let g=gh(P.x,P.z);if(g>P.y+.8){P.x=ox;P.z=oz;g=gh(ox,oz)}
@@ -927,25 +935,41 @@ let hn=0;const hud=dt=>{G.bigT-=dt;if(G.bigT<=0&&$('big').textContent)$('big').t
  else if(f){set('otxt',f.on?'Sawari ko manzil par chhodo':'Sawari ko uthao');set('timer',Math.ceil(f.t)+' s')}else{set('otxt','Agla mission: map par T nishaan par jao');set('timer','')}
  if(G.arr>.25)toast('Police pakad rahi hai! Bhaago!',.4);
  else if(G.tipT<=0&&!P.car){let n=stalls.some(s=>hypot(s[0]-P.x,s[1]-P.z)<3)?'E: chai piyo (₹10)':G.cars.some(k=>dist(k,P)-CT[k.k].l*.4<3.4)?'E: gaadi me baitho':'';if(n)toast(n,.25)}
- if(touch){const c=P.car,s=stalls.some(s=>hypot(s[0]-P.x,s[1]-P.z)<3),n=!c&&!s&&G.cars.some(k=>!k.sunk&&dist(k,P)-CT[k.k].l*.4<3.4),sh=(k,on,t)=>{const b=TB[k];b.hidden=!on;if(t&&b.textContent!=t)b.textContent=t};for(const k in TB)if(TB[k].dataset.on)TB[k].hidden=TB[k].dataset.on!=(c?'car':'foot');
+ if(touch){const c=P.car,s=stalls.some(s=>hypot(s[0]-P.x,s[1]-P.z)<3),n=!c&&!s&&G.cars.some(k=>!k.sunk&&dist(k,P)-CT[k.k].l*.4<3.4),sh=(k,on,t)=>{const b=TB[k];if(!on&&!b.hidden){keys[k]=false;b.classList.remove('on')}b.hidden=!on;if(t)setIcon(b,t)};for(const k in TB)if(TB[k].dataset.on)sh(k,TB[k].dataset.on==(c?'car':'foot'));$('stick').hidden=!!c;if(c&&sid!==null)endStick();
   sh('Space',1,c?'Drift':'Jump');sh('KeyE',c||s||n,c?'Exit':s?'Chai':'Get in');TB.KeyE.classList.toggle('hot',!c);sh('KeyT',c&&(c.k=='auto'||c.k=='taxi')&&!G.fare&&!G.m);sh('KeyQ',!c&&(S.m>3||G.m?.k==3));sh('Fire',!c,G.wpn?'Shoot':'Punch')}
  drawMap(rg,168,.95,G.cam.yaw,P.x,P.z)};
 
 /* ---------- input and loop ---------- */
 let locked=false,drag=false;
-const TB={};document.querySelectorAll('#tc button').forEach(b=>TB[b.dataset.k]=b);
+const IC={Left:'<path d="M15 4l-8 8 8 8" stroke-width="3.4"/>',Right:'<path d="M9 4l8 8-8 8" stroke-width="3.4"/>',
+ Gas:'<rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M10 7h4M10 10.5h4M10 14h4M10 17.5h4"/>',Brake:'<rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M7 9.5v5M10.3 9.5v5M13.7 9.5v5M17 9.5v5"/>',
+ Drift:'<circle cx="12" cy="12" r="6.5"/><path d="M10.4 15.2V8.8h2.2a1.9 1.9 0 0 1 0 3.8h-2.2M4.6 5.5a9.8 9.8 0 0 0 0 13M19.4 5.5a9.8 9.8 0 0 1 0 13"/>',
+ Jump:'<path d="M12 16V4M6.5 9.5L12 4l5.500 5.500M5 20.500h14" stroke-width="2.600"/>',
+ 'Get in':'<path d="M4.500 11.500l2-5.200a2 2 0 0 1 1.900-1.300h7.200a2 2 0 0 1 1.900 1.300l2 5.200M3.500 11.500h17v6h-17zM6 17.500V20M18 17.500V20M7 14.500h1.500M15.500 14.500H17"/>',
+ Exit:'<path d="M13 3.500H5v17h8M10 12h10.500M16.500 8l4 4-4 4"/>',Chai:'<path d="M5 9h11v5.500a4.500 4.500 0 0 1-4.500 4.500h-2A4.500 4.500 0 0 1 5 14.500zM16 10.500h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v3M12.500 3v3"/>',
+ Horn:'<path d="M3.500 9.500v5h4l6 4.500V5l-6 4.500zM16.500 9a4.200 4.200 0 0 1 0 6M19 6a8.500 8.500 0 0 1 0 12"/>',Radio:'<circle cx="6.500" cy="18" r="2.700"/><circle cx="16.500" cy="16" r="2.700"/><path d="M9.200 18V6l10-2v12"/>',
+ Job:'<circle cx="12" cy="12" r="9.500"/><path d="M8.500 7h7M8.500 10.200h7M8.500 7h2.300a3.100 3.100 0 0 1 0 6.200H8.500l5 4.800"/>',
+ Punch:'<path d="M4.500 9.500V8a2 2 0 0 1 4-.5 2 2 0 0 1 4-.5 2 2 0 0 1 4 .5 2 2 0 0 1 3.500 1.300V14a6 6 0 0 1-6 6h-3.500a6 6 0 0 1-6-6zM8.500 7.500v3M12.500 7v3.500M16.500 7.500v3M4.500 11.500h7.300a2 2 0 0 1 0 4H9.500"/>',
+ Shoot:'<circle cx="12" cy="12" r="6.500"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>',
+ Run:'<circle cx="15.500" cy="4" r="1.900"/><path d="M6 10l3.500-3 4 1-3 5.500 4 2.500-1.500 5.500M10.500 13.500L8.500 17H4M13.500 8l2.500 3.500h3.500" stroke-width="2.300"/>',
+ Swap:'<path d="M12 21.500V14M12 14c-4 0-5.500-3-5.500-9M12 14c4 0 5.500-3 5.500-9" stroke-width="2.800"/><path d="M6.500 5.500q5.500 7 11 0" stroke-width="1.500"/>',
+ Pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',Map:'<path d="M3 6.500l6-2.500 6 2.500 6-2.500v13.500l-6 2.500-6-2.500L3 20zM9 4v13.500M15 6.500V20"/>'};
+const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>',setIcon=(b,n)=>{if(b.getAttribute('aria-label')==n)return;b.setAttribute('aria-label',n);b.innerHTML=icon(n)};
+$('leg').innerHTML=Object.keys(IC).map(n=>'<span>'+icon(n)+({Drift:'Handbrake',Job:'Passenger job',Swap:'Slingshot or fists'}[n]||n)+'</span>').join('');
+const TB={};document.querySelectorAll('#tc button').forEach(b=>{TB[b.dataset.k]=b;setIcon(b,b.dataset.i)});
 let sid=null,lid=null,sx0=0,sy0=0,lx=0,ly=0;const knob=$('stick').firstElementChild;
 const endTouch=()=>{sid=lid=null;TX=TY=0;knob.style.transform='';$('stick').style.cssText='';for(const k in TB)TB[k].classList.remove('on')};
+const endStick=()=>{sid=null;TX=TY=0;knob.style.transform='';$('stick').style.cssText=''};
 const setTouch=()=>{if(touch)return;touch=true;document.body.classList.add('touch')};if(touch)document.body.classList.add('touch');
 for(const k in TB){const b=TB[k],up=()=>{keys[k]=false;b.classList.remove('on')};b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(x){}b.classList.add('on');press(k)});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,up)}
 addEventListener('pointerdown',e=>{if(e.pointerType=='touch')setTouch();if(G.mode=='map'&&touch){e.preventDefault();show('play')}},true);
 cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'||G.mode!='play')return;try{cv.setPointerCapture(e.pointerId)}catch(x){}
- if(sid===null&&e.clientX<innerWidth*.45){sid=e.pointerId;const r=$('stick').offsetWidth/2;sx0=clamp(e.clientX,r,innerWidth-r);sy0=clamp(e.clientY,r,innerHeight-r);$('stick').style.cssText='left:'+(sx0-r)+'px;top:'+(sy0-r)+'px;bottom:auto'}
+ if(sid===null&&!P.car&&e.clientX<innerWidth*.45){sid=e.pointerId;const r=$('stick').offsetWidth/2;sx0=clamp(e.clientX,r,innerWidth-r);sy0=clamp(e.clientY,r,innerHeight-r);$('stick').style.cssText='left:'+(sx0-r)+'px;top:'+(sy0-r)+'px;bottom:auto'}
  else if(lid===null){lid=e.pointerId;lx=e.clientX;ly=e.clientY}});
 cv.addEventListener('pointermove',e=>{if(G.mode!='play')return;
  if(e.pointerId===sid){const R=46;let x=(e.clientX-sx0)/R,y=(e.clientY-sy0)/R;const d=hypot(x,y);if(d>1){x/=d;y/=d}knob.style.transform='translate('+x*R+'px,'+y*R+'px)';TX=d<.16?0:x;TY=d<.16?0:-y}
  else if(e.pointerId===lid){const C=G.cam,s=.0062*S.sens;C.yaw-=(e.clientX-lx)*s;C.p=clamp(C.p-(e.clientY-ly)*s,-1.2,.35);C.idle=0;lx=e.clientX;ly=e.clientY}});
-for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(e.pointerId===sid){sid=null;TX=TY=0;knob.style.transform='';$('stick').style.cssText=''}else if(e.pointerId===lid)lid=null});
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(e.pointerId===sid)endStick();else if(e.pointerId===lid)lid=null});
 cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 document.querySelectorAll('.fs').forEach(b=>{b.hidden=!touch||!document.fullscreenEnabled;b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else{await document.documentElement.requestFullscreen();await screen.orientation?.lock?.('landscape')}}catch(e){}}});
 const lock=()=>{if(touch)return;try{const p=cv.requestPointerLock?.();p?.catch?.(()=>{})}catch(e){}};

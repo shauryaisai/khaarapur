@@ -8,12 +8,12 @@ Walk around, drive scooters, autos, taxis, trucks and buses, play ten story miss
 
 | PC | Phone | Action |
 | --- | --- | --- |
-| W A S D | Left stick | Walk and steer |
+| W A S D | Left stick on foot, arrow buttons and pedals in a vehicle | Walk and drive |
 | Mouse | Drag on the right side | Look around |
-| E | Get in / Exit | Enter or leave a vehicle |
-| Space | Jump / Drift | Jump, or handbrake in a vehicle |
-| M | Map | Open the map |
-| P | Pause | Pause, graphics and sound settings |
+| E | Car or door button | Enter or leave a vehicle |
+| Space | Up arrow or (P) button | Jump, or handbrake in a vehicle |
+| M | Map button | Open the map |
+| P | Pause button | Pause, settings and the list of button symbols |
 
 ## Run it on your own PC
 
