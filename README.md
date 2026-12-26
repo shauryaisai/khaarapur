@@ -26,7 +26,7 @@ Every vehicle has its own weight and spin. Hits push, turn, dent and sometimes r
 
 ## Metro
 
-Four stations sit above the middle road (M on the map). Stand in the lift on the pavement and press E to go up. The train comes to the station you are waiting at. When it has stopped, press E on the platform to drive it: W to go, S to brake, H for the horn. Stop at a station and hold still to pick up passengers and earn money; the closer you stop to the right spot, the more you earn. Press E at a station to get off. The train runs by itself when you are not driving it.
+Four stations sit above the middle road (M on the map). Stand in the lift on the pavement and press E to go up. The train comes to the station you are waiting at. When it has stopped, press E on the platform to drive it: W to go, S to brake, H for the horn. Stop at a station and hold still to pick up passengers and earn money; the closer you stop to the right spot, the more you earn. Press E at a station to get off. The train runs by itself when you are not driving it. Past the last station at each end the line turns round in a loop over the beach.
 
 ## Run it on your own PC
 
