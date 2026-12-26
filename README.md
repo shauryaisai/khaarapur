@@ -1,4 +1,4 @@
-# Khaarapur
+# Shahdara
 
 An original 3D open-world game set in an invented Indian port city. It runs in the browser on a PC (keyboard and mouse) or a phone (touch controls). There is nothing to install and no build step.
 
@@ -13,6 +13,7 @@ Walk around, drive scooters, autos, taxis, trucks, buses and the city metro trai
 | Mouse | Drag on the right side | Look around |
 | E | Car or door button | Enter or leave a vehicle, use a metro lift, board the train, buy chai, pet a dog |
 | T | Job button | Start or stop a paid job in an auto, taxi, ambulance or work vehicle |
+| B | Phone button | Open the phone: book a taxi ride or take photos |
 | I K J L, U O, Y N, X, G | Symbol buttons that appear in the vehicle | Work the arms, hook, bed, forks, plough, water and siren |
 | Space | Up arrow or (P) button | Jump, climb (next to a wall or vehicle), handbrake in a vehicle, or dodge in a fight |
 | Left click | Fist button | Punch, or shoot with the slingshot |
@@ -48,8 +49,19 @@ Every vehicle has its own weight and spin. Hits push, turn, dent and sometimes r
 
 ## Metro
 
-Four stations sit above the middle road (M on the map). Stand in the lift on the pavement and press E to go up. The train comes to the station you are waiting at. When it has stopped, press E on the platform to drive it: W to go, S to brake, H for the horn. Stop at a station and hold still to pick up passengers and earn money; the closer you stop to the right spot, the more you earn. Press E at a station to get off. The train runs by itself when you are not driving it. Past the last station at each end the line turns round in a loop over the beach.
+The metro line runs round the whole city, and the train drives by itself (M shows the line on the map). Stand in the lift on the pavement and press E, or the lift button on a phone, to go up. When the train has stopped, press E at a door to ride along for ₹10. Walk about inside and press E at any station to get off. Press T, or the wheel button, to drive the train yourself: W to go, S to brake, H for the horn. Stop at a station and hold still to pick up passengers and earn money; the closer you stop to the right spot, the more you earn.
 
+## Inside the buildings
+
+Every building has a street door, and every room on every floor is open. Walk through the door, take the stairs, sleep in a bed to get your health back (E), or go out on the roof from the top floor (E). Vivekanand School has classrooms, laboratories, a library, a hall, a basketball court and a playground.
+
+## Phone
+
+Press B or the phone button. The taxi app sends a cab that takes you to the place you choose. The camera app takes pictures and selfies.
+
+## Police
+
+One star means officers on foot and a fast chase. From two stars they also shoot, and they follow you into buildings. Break their line of sight and stay away to lose them.
 ## Run it on your own PC
 
 Serve this folder with any static web server and open the address it gives you. Opening `index.html` directly from disk will not load the 3D models.
